@@ -1,0 +1,39 @@
+{
+  "name": "git-contributions-replicator",
+  "version": "1.0.0",
+  "description": "CLI para replicar contribuições Git usando dummy commits",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "replicate": "node dist/index.js",
+    "dry-run": "DRY_RUN=true node dist/index.js",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "git",
+    "contributions",
+    "replication",
+    "cli"
+  ],
+  "author": "Jhonatan da Costa",
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.19",
+    "@types/yargs": "^17.0.32",
+    "@typescript-eslint/eslint-plugin": "^7.0.1",
+    "@typescript-eslint/parser": "^7.0.1",
+    "eslint": "^8.56.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
