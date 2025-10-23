@@ -1,12 +1,6 @@
 import * as crypto from 'crypto';
 import * as fs from 'fs';
-
-export interface CommitInfo {
-  hash: string;
-  authorEmail: string;
-  authorName: string;
-  authorDate: string;
-}
+import { CommitInfo } from './types';
 
 /**
  * Generates a stable SHA-1 hash for a commit based on author email and date

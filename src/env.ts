@@ -2,6 +2,7 @@ import * as dotenv from 'dotenv';
 import * as fs from 'fs';
 import * as path from 'path';
 import { logger } from './logger';
+import { RunConfig } from './types';
 
 export interface EnvConfig {
   sourceRepoPath: string;
@@ -63,7 +64,7 @@ export function loadEnv(): EnvConfig {
     logger.error('Erros de validação do .env:');
     errors.forEach((err) => logger.error(`  - ${err}`));
     logger.error('\nCrie um arquivo .env baseado no .env.example');
-    process.exit(1);
+    throw new Error(`Erros de validação: ${errors.join(', ')}`);
   }
 
   // Parse arrays
@@ -106,5 +107,24 @@ export function loadEnv(): EnvConfig {
     dummyFile,
     dryRun,
     logLevel,
+  };
+}
+
+/**
+ * Converts EnvConfig to RunConfig for core module compatibility
+ */
+export function envConfigToRunConfig(envConfig: EnvConfig): RunConfig {
+  return {
+    sourceRepoPath: envConfig.sourceRepoPath,
+    targetRepoPath: envConfig.targetRepoPath,
+    filterAuthorEmails: envConfig.filterAuthorEmails,
+    filterAuthorNames: envConfig.filterAuthorNames,
+    commitAuthorName: envConfig.commitAuthorName,
+    commitAuthorEmails: envConfig.commitAuthorEmails,
+    maxCommits: envConfig.maxCommits,
+    hashFile: envConfig.hashFile,
+    dummyFile: envConfig.dummyFile,
+    dryRun: envConfig.dryRun,
+    logLevel: envConfig.logLevel as 'debug' | 'info' | 'warn' | 'error',
   };
 }

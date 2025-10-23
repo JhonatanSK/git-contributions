@@ -2,7 +2,7 @@ import { execSync } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
 import { logger } from './logger';
-import { CommitInfo } from './hasher';
+import { CommitInfo } from './types';
 
 /**
  * Lists commits from a Git repository
@@ -141,9 +141,9 @@ export function validateRepository(repoPath: string, label: string): void {
     const branch = execSync(cmd, { encoding: 'utf-8' }).trim();
 
     if (branch === 'HEAD') {
-      logger.error(`${label} está em estado detached HEAD`);
-      logger.error('Execute: git checkout -b <branch-name>');
-      process.exit(1);
+      const errorMsg = `${label} está em estado detached HEAD. Execute: git checkout -b <branch-name>`;
+      logger.error(errorMsg);
+      throw new Error(errorMsg);
     }
 
     logger.debug(`${label} na branch: ${branch}`);
